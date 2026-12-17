@@ -18,7 +18,7 @@ function renderMarkdown(text) {
 
     html = html
         .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-        .replace(/\*(.+?)\*/g, "<em>$1</em>")
+        .replace(/\*(?!\s)([^*\n]+?)\*/g, "<em>$1</em>")
         .replace(/`([^`]+)`/g, "<code>$1</code>");
 
     html = html.replace(/^(?:\*|-)\s+(.+)$/gm, "<li>$1</li>");
@@ -806,6 +806,39 @@ ragChatForm.addEventListener("submit", async (e) => {
     }
 });
 
+
+function addCacheButtons(msgEl, prompt, response, cache) {
+    if (!cache) return;
+    const bar = document.createElement("div");
+    bar.style.cssText = "display:flex; gap:8px; margin-top:8px;";
+
+    const addBtn = (label, url, body, doneLabel) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn btn-primary";
+        btn.textContent = label;
+        btn.onclick = async () => {
+            btn.disabled = true;
+            const r = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body),
+            });
+            btn.textContent = r.ok ? doneLabel : "Hata";
+        };
+        bar.appendChild(btn);
+    };
+
+    if (cache === "hit") {
+        addBtn("Önbellekten sil", "/cache/remove", { prompt }, "Silindi");
+    } else {
+        addBtn("Kaydedilsin mi?", "/cache/save", { prompt, response }, "Kaydedildi");
+    }
+    addBtn("Bir daha kaydedilmesin", "/cache/block", { prompt }, "Engellendi");
+    msgEl.appendChild(bar);
+}
+
+
 // ============================================================
 // DOĞRUDAN LLM CHAT (STREAMING + SQLITE)
 // ============================================================
@@ -905,6 +938,7 @@ chatForm.addEventListener("submit", async (e) => {
         }
 
         await persistMessage(session.id, { role: "assistant", content: fullReply });
+        addCacheButtons(pendingMsg, text, fullReply, res.headers.get("X-Cache"));
     } catch (err) {
         stopThinking();
         pendingMsg.textContent = "Bağlantı hatası: " + err.message;

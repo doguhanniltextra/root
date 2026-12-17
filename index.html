@@ -13,10 +13,10 @@
       <span>Root</span>
     </div>
 
-    <nav class="nav">
-      <button class="nav-btn active" data-view="rag">RAG</button>
-      <button class="nav-btn" data-view="chat">Chat</button>
-      <button class="nav-btn" data-view="settings">Settings</button>
+    <nav class="nav" aria-label="Ana Menü">
+      <button class="nav-btn active" data-view="rag" type="button">RAG</button>
+      <button class="nav-btn" data-view="chat" type="button">Chat</button>
+      <button class="nav-btn" data-view="settings" type="button">Settings</button>
     </nav>
 
     <div class="session-panel">
@@ -31,14 +31,15 @@
   </aside>
 
   <main class="main">
+    <!-- RAG Görünümü -->
     <section class="view active" id="view-rag">
       <div class="view-header">
         <h2 class="view-title">RAG</h2>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <button class="btn" id="clearRagBtn" type="button" style="padding:6px 12px; font-size:12px;">Temizle</button>
-          <div class="mode-switch">
-            <button class="mode-btn active" data-rag-mode="voice">Sesli</button>
-            <button class="mode-btn" data-rag-mode="text">Yazılı</button>
+        <div class="view-actions">
+          <button class="btn" id="clearRagBtn" type="button">Temizle</button>
+          <div class="mode-switch" role="group" aria-label="RAG Modu">
+            <button class="mode-btn active" data-rag-mode="voice" type="button">Sesli</button>
+            <button class="mode-btn" data-rag-mode="text" type="button">Yazılı</button>
           </div>
         </div>
       </div>
@@ -66,7 +67,7 @@
         </div>
 
         <div class="rag-voice-top">
-          <button class="btn btn-primary" id="toggleBtn">Başlat</button>
+          <button class="btn btn-primary" id="toggleBtn" type="button">Başlat</button>
         </div>
       </div>
 
@@ -77,28 +78,43 @@
         </div>
 
         <form class="chat-input-row" id="ragChatForm">
-          <input class="chat-input" id="ragChatInput" type="text" placeholder="Belgelerinde ara veya soru sor..." autocomplete="off" />
+          <input
+            class="chat-input"
+            id="ragChatInput"
+            type="text"
+            placeholder="Belgelerinde ara veya soru sor..."
+            autocomplete="off"
+          />
           <button class="btn btn-primary" type="submit">Gönder</button>
         </form>
       </div>
     </section>
 
+    <!-- Chat (Direct) Görünümü -->
     <section class="view" id="view-chat">
       <div class="view-header">
         <h2 class="view-title">Chat</h2>
-        <button class="btn" id="clearChatBtn" type="button" style="padding:6px 12px; font-size:12px;">Temizle</button>
+        <button class="btn" id="clearChatBtn" type="button">Temizle</button>
       </div>
 
       <div class="chat-box" id="chatBox">
         <div class="msg msg-assistant">Root hazır. RAG olmadan doğrudan sohbet edebilirsin.</div>
       </div>
 
+      <!-- Asistan mesajlarına cache aksiyonları (Kaydedilsin mi? / Önbellekten sil / Bir daha kaydedilmesin) app.js üzerinden eklenecek -->
       <form class="chat-input-row" id="chatForm">
-        <input class="chat-input" id="chatInput" type="text" placeholder="Bir mesaj yaz..." autocomplete="off" />
+        <input
+          class="chat-input"
+          id="chatInput"
+          type="text"
+          placeholder="Bir mesaj yaz..."
+          autocomplete="off"
+        />
         <button class="btn btn-primary" type="submit">Gönder</button>
       </form>
     </section>
 
+    <!-- Ayarlar Görünümü -->
     <section class="view" id="view-settings">
       <div class="view-header">
         <h2 class="view-title">Settings</h2>
@@ -109,7 +125,7 @@
           <h4>Düşünme Sesi</h4>
           <p>İşleniyor durumunda hafif sesli bildirim tonu çalar.</p>
         </div>
-        <div class="toggle on" id="thinkingSoundToggle"></div>
+        <div class="toggle on" id="thinkingSoundToggle" role="switch" aria-checked="true" tabindex="0"></div>
       </div>
 
       <div class="setting-card">
@@ -117,7 +133,7 @@
           <h4>Otomatik Dinleme Döngüsü</h4>
           <p>Yanıt tamamlandıktan sonra otomatik olarak tekrar dinlemeye geçer.</p>
         </div>
-        <div class="toggle on" id="autoLoopToggle"></div>
+        <div class="toggle on" id="autoLoopToggle" role="switch" aria-checked="true" tabindex="0"></div>
       </div>
 
       <div class="setting-card">
@@ -128,15 +144,15 @@
         <input class="meta-input" id="wsUrlInput" type="text" readonly />
       </div>
 
-      <div class="setting-card" style="flex-direction: column; align-items: stretch; gap: 14px;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div class="setting-card setting-card-column">
+        <div class="setting-card-row">
           <div class="setting-info">
             <h4>Sistem Kontrolü</h4>
             <p>Gerekli bileşenleri, modelleri ve yerel servisleri tarar.</p>
           </div>
           <button class="btn btn-primary" id="runCheckBtn" type="button">Sistemi Tara</button>
         </div>
-        <div id="systemCheckList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        <div class="system-check-list" id="systemCheckList"></div>
       </div>
     </section>
   </main>
@@ -147,11 +163,11 @@
         <div class="source-drawer-label">Kaynak Parçası</div>
         <h3 id="sourceDrawerTitle">—</h3>
       </div>
-      <button class="btn" id="closeSourceDrawer" type="button" style="padding:6px 10px;">✕</button>
+      <button class="btn" id="closeSourceDrawer" type="button" aria-label="Kapat">✕</button>
     </div>
     <div class="source-drawer-body" id="sourceDrawerBody"></div>
   </aside>
 
-  <script src="/static/app.js?v=107"></script>
+  <script src="/static/app.js?v=108"></script>
 </body>
 </html>
