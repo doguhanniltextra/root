@@ -13,7 +13,6 @@ Root is a local, open-source voice and text AI assistant designed primarily for 
   * **Email (`tools/email_tool.py`):** Searches Gmail's Primary inbox via IMAP in read-only mode (never marks messages as read or sends emails).
   * **News (`tools/rss_tool.py`):** Pulls and sorts recent headlines from RSS feeds (finance, tech, world) or searches Google News RSS by topic.
   * **Markets (`tools/market_tool.py`):** Retrieves price, daily change, and 52-week range for currencies, indices, crypto, and stocks via `yfinance`.
-* Local Chat & Optional RAG: Routes direct conversations (with tool calling) to llama-server and optional document-based RAG queries to AnythingLLM, saving sessions and cleaned sources in SQLite.
 
 ## Project Structure
 
@@ -48,10 +47,10 @@ Root/
 
 ### 1. Prerequisites
 * Python 3.10+
-* A running `llama-server` instance (e.g., `bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M`)
-* An AnythingLLM instance (optional, for RAG mode)
-* Piper Turkish ONNX voice model placed under `models/` (e.g., `tr_TR-dfki-medium.onnx`)
-* AnythingLLM (optional, only if you use document RAG mode)
+* A running `llama-server` instance (e.g., [`bartowski/Qwen2.5-7B-Instruct-GGUF` (`Q4_K_M`)](https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/blob/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf)
+)
+* An [AnythingLLM](https://anythingllm.com) instance (optional, for RAG mode)
+* Piper Turkish ONNX voice model from [`rhasspy/piper-voices`](https://huggingface.co/rhasspy/piper-voices/tree/main/tr/tr_TR/dfki/medium) placed under `models/` (e.g., `tr_TR-dfki-medium.onnx`)
 
 ### 2. Install Dependencies
 ```bash
