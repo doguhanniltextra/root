@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+httpx
+python-dotenv
+yfinance
+faster-whisper
+piper-tts
+sounddevice
+numpy

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Root</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Root</span>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-view="rag">RAG</button>
+      <button class="nav-btn" data-view="chat">Chat</button>
+      <button class="nav-btn" data-view="settings">Settings</button>
+    </nav>
+
+    <div class="session-panel">
+      <button class="btn new-session-btn" id="newSessionBtn" type="button">+ Yeni Sohbet</button>
+      <div class="session-list" id="sessionList"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <span class="conn-dot" id="connDot"></span>
+      <span id="connText">Bağlı değil</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="view active" id="view-rag">
+      <div class="view-header">
+        <h2 class="view-title">RAG</h2>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button class="btn" id="clearRagBtn" type="button" style="padding:6px 12px; font-size:12px;">Temizle</button>
+          <div class="mode-switch">
+            <button class="mode-btn active" data-rag-mode="voice">Sesli</button>
+            <button class="mode-btn" data-rag-mode="text">Yazılı</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RAG Sesli -->
+      <div class="rag-panel active" id="rag-voice-panel">
+        <div class="visualizer-wrap">
+          <canvas id="canvas"></canvas>
+          <div class="status-badge">
+            <span class="dot" id="statusDot"></span>
+            <span id="statusText">Hazır</span>
+          </div>
+        </div>
+
+        <div class="output-card">
+          <div>
+            <div class="label">Sen</div>
+            <div class="user-text" id="userText">—</div>
+          </div>
+          <div>
+            <div class="label">Root</div>
+            <div class="answer-text" id="answerText">Henüz bir yanıt yok.</div>
+          </div>
+          <div class="sources" id="sourcesText" style="display:none;"></div>
+        </div>
+
+        <div class="rag-voice-top">
+          <button class="btn btn-primary" id="toggleBtn">Başlat</button>
+        </div>
+      </div>
+
+      <!-- RAG Yazılı -->
+      <div class="rag-panel" id="rag-text-panel">
+        <div class="chat-box" id="ragChatBox">
+          <div class="msg msg-assistant">Belgelerine yazılı olarak soru sorabilirsin. Yanıtlar kaynaklarıyla birlikte listelenecek.</div>
+        </div>
+
+        <form class="chat-input-row" id="ragChatForm">
+          <input class="chat-input" id="ragChatInput" type="text" placeholder="Belgelerinde ara veya soru sor..." autocomplete="off" />
+          <button class="btn btn-primary" type="submit">Gönder</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="view" id="view-chat">
+      <div class="view-header">
+        <h2 class="view-title">Chat</h2>
+        <button class="btn" id="clearChatBtn" type="button" style="padding:6px 12px; font-size:12px;">Temizle</button>
+      </div>
+
+      <div class="chat-box" id="chatBox">
+        <div class="msg msg-assistant">Root hazır. RAG olmadan doğrudan sohbet edebilirsin.</div>
+      </div>
+
+      <form class="chat-input-row" id="chatForm">
+        <input class="chat-input" id="chatInput" type="text" placeholder="Bir mesaj yaz..." autocomplete="off" />
+        <button class="btn btn-primary" type="submit">Gönder</button>
+      </form>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="view-header">
+        <h2 class="view-title">Settings</h2>
+      </div>
+
+      <div class="setting-card">
+        <div class="setting-info">
+          <h4>Düşünme Sesi</h4>
+          <p>İşleniyor durumunda hafif sesli bildirim tonu çalar.</p>
+        </div>
+        <div class="toggle on" id="thinkingSoundToggle"></div>
+      </div>
+
+      <div class="setting-card">
+        <div class="setting-info">
+          <h4>Otomatik Dinleme Döngüsü</h4>
+          <p>Yanıt tamamlandıktan sonra otomatik olarak tekrar dinlemeye geçer.</p>
+        </div>
+        <div class="toggle on" id="autoLoopToggle"></div>
+      </div>
+
+      <div class="setting-card">
+        <div class="setting-info">
+          <h4>WebSocket Adresi</h4>
+          <p>Root sesli RAG sunucu bağlantısı.</p>
+        </div>
+        <input class="meta-input" id="wsUrlInput" type="text" readonly />
+      </div>
+
+      <div class="setting-card" style="flex-direction: column; align-items: stretch; gap: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div class="setting-info">
+            <h4>Sistem Kontrolü</h4>
+            <p>Gerekli bileşenleri, modelleri ve yerel servisleri tarar.</p>
+          </div>
+          <button class="btn btn-primary" id="runCheckBtn" type="button">Sistemi Tara</button>
+        </div>
+        <div id="systemCheckList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="source-drawer" id="sourceDrawer">
+    <div class="source-drawer-header">
+      <div>
+        <div class="source-drawer-label">Kaynak Parçası</div>
+        <h3 id="sourceDrawerTitle">—</h3>
+      </div>
+      <button class="btn" id="closeSourceDrawer" type="button" style="padding:6px 10px;">✕</button>
+    </div>
+    <div class="source-drawer-body" id="sourceDrawerBody"></div>
+  </aside>
+
+  <script src="/static/app.js?v=107"></script>
+</body>
+</html>
