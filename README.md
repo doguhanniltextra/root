@@ -10,6 +10,7 @@ Root is a local, open-source voice and text AI assistant designed primarily for 
   * **Email (`tools/email_tool.py`):** Searches Gmail's Primary inbox via IMAP in read-only mode (never marks messages as read or sends emails).
   * **News (`tools/rss_tool.py`):** Pulls and sorts recent headlines from RSS feeds (finance, tech, world) or searches Google News RSS by topic.
   * **Markets (`tools/market_tool.py`):** Retrieves price, daily change, and 52-week range for currencies, indices, crypto, and stocks via `yfinance`.
+* Local Chat & Optional RAG: Routes direct conversations (with tool calling) to llama-server and optional document-based RAG queries to AnythingLLM, saving sessions and cleaned sources in SQLite.
 
 ## Project Structure
 
@@ -47,6 +48,7 @@ Root/
 * A running `llama-server` instance (e.g., `bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M`)
 * An AnythingLLM instance (optional, for RAG mode)
 * Piper Turkish ONNX voice model placed under `models/` (e.g., `tr_TR-dfki-medium.onnx`)
+* AnythingLLM (optional, only if you use document RAG mode)
 
 ### 2. Install Dependencies
 ```bash
