@@ -1,5 +1,8 @@
 # Root
 
+![Root Demo](assets/demo.gif)
+
+
 Root is a local, open-source voice and text AI assistant designed primarily for Turkish, built to run comfortably on modest hardware (8 GB VRAM). It combines local LLM inference, document-based RAG, speech-to-text/text-to-speech, and a small set of practical read-only tools in a modular FastAPI backend.
 
 ## What It Does
